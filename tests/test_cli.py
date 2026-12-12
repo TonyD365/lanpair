@@ -157,3 +157,36 @@ def test_pair_with_the_six_digit_code(tmp_path, keys):
     assert "Paired with 'desk'" in out.text()
     host_keys.close()
     host.join(10)
+
+
+def test_version_prints_the_installed_version(capsys):
+    import lanpair
+
+    with pytest.raises(SystemExit) as stopped:
+        cli.main(["--version"])
+    assert stopped.value.code == 0
+    assert capsys.readouterr().out == f"lanpair {lanpair.__version__}\n"
+
+
+def test_python_m_lanpair_version():
+    import subprocess
+    import sys
+
+    import lanpair
+
+    done = subprocess.run(
+        [sys.executable, "-m", "lanpair", "--version"],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert done.returncode == 0, done.stderr
+    assert done.stdout == f"lanpair {lanpair.__version__}\n"
+
+
+def test_a_command_is_still_required_without_version(capsys):
+    with pytest.raises(SystemExit) as stopped:
+        cli.main([])
+    assert stopped.value.code == 2
+    assert "required" in capsys.readouterr().err
