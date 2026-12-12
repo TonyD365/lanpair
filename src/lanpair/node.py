@@ -388,6 +388,10 @@ class _Node:
             while len(box) > _OUTBOX_KEEP:
                 del box[min(box)]
 
+    def __repr__(self) -> str:  # for logs: public facts only, never key material
+        kind = type(self).__name__
+        return f"{kind}(name={self.name!r}, device_id={self.device_id!r}, port={self.port})"
+
     # --- lifecycle ---------------------------------------------------------------------
 
     @property

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `repr()` of a `Host` or `Device` shows its class, name, device id and port, for example
+  `Host(name='Front desk', device_id='4f1c0a9be2d37c55', port=8765)`, and no key material.
 - Fixed: on Windows, `Host` and `Device` could fail to start with "no port free for both UDP
   and TCP" when the TCP side of free UDP ports was still held by closed connections. They
   now also try letting the system pick the TCP port first, and try more often.
