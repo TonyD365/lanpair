@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added: `python -m lanpair --version` (and `lanpair --version`) prints the installed version.
 - Fixed: on Windows, `Host` and `Device` could fail to start with "no port free for both UDP
   and TCP" when the TCP side of free UDP ports was still held by closed connections. They
   now also try letting the system pick the TCP port first, and try more often.
