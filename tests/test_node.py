@@ -1,5 +1,6 @@
 """Host and Device over real UDP sockets on 127.0.0.1 (mDNS off, so it runs anywhere)."""
 
+import base64
 import time
 
 import pytest
@@ -649,3 +650,33 @@ def test_qr_code_is_closed_after_the_code_pairs(tmp_path):
         host.close()
         a.close()
         b.close()
+
+
+@pytest.mark.parametrize("cls", [Host, Device])
+def test_repr_shows_class_name_device_id_and_port(cls, tmp_path):
+    node = make(cls, "Front desk", tmp_path)
+    try:
+        assert repr(node) == (
+            f"{cls.__name__}(name='Front desk', device_id={node.device_id!r}, port={node.port})"
+        )
+    finally:
+        node.close()
+
+
+@pytest.mark.parametrize("cls", [Host, Device])
+def test_repr_holds_no_key_material(cls, tmp_path):
+    identity = Identity.generate()
+    node = make(cls, "Front desk", tmp_path, identity=identity)
+    try:
+        shown = repr(node)
+    finally:
+        node.close()
+    keys = [identity.seed(), identity.public.key, identity.public.box_key, node._session_key]
+    for raw in keys:
+        for text in (
+            raw.hex(),
+            base64.b64encode(raw).decode(),
+            base64.urlsafe_b64encode(raw).decode(),
+        ):
+            assert text not in shown
+            assert text.rstrip("=") not in shown
