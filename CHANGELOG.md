@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added: `python -m lanpair --version` (and `lanpair --version`) prints the installed version.
 - `repr()` of a `Host` or `Device` shows its class, name, device id and port, for example
   `Host(name='Front desk', device_id='4f1c0a9be2d37c55', port=8765)`, and no key material.
 - Fixed: on Windows, `Host` and `Device` could fail to start with "no port free for both UDP

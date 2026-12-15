@@ -215,10 +215,13 @@ def _forget(args: argparse.Namespace, out: TextIO) -> int:
 
 
 def parser() -> argparse.ArgumentParser:
+    from . import __version__
+
     p = argparse.ArgumentParser(
         prog="lanpair",
         description="Try secure pairing and messaging between two machines on your LAN.",
     )
+    p.add_argument("--version", action="version", version=f"lanpair {__version__}")
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--name", default=socket.gethostname(), help="this machine's name")
     common.add_argument("--json", action="store_true", help="send and show messages as JSON")
