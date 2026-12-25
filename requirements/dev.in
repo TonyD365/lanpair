@@ -1,9 +1,9 @@
 # Everything CI needs to lint and test lanpair. Regenerate the .txt with scripts/lock.sh.
-cryptography>=42
+cryptography>=51.0.1
 pytest
 ruff
 mypy
 keyring>=25
-zeroconf>=0.136
+zeroconf>=0.154.1
 segno>=1.6
 hypothesis
